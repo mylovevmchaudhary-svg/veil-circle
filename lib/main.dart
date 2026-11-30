@@ -100,6 +100,7 @@ class _VeilCircleAppState extends State<VeilCircleApp> {
   }
 
   Future<void> _openSnapCamera(BuildContext innerContext) async {
+    ScaffoldMessenger.of(innerContext).clearSnackBars();
     final sent = await Navigator.of(innerContext).push<bool>(
       MaterialPageRoute<bool>(
         builder: (_) => SnapCameraScreen(

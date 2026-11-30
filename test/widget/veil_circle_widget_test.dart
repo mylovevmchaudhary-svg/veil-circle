@@ -227,6 +227,7 @@ void main() {
     );
 
     // 8. Visit Circles (Vibe Radar + Ghost Mode) and Profile tabs
+    await tester.pump(const Duration(seconds: 5));
     await tester.tap(find.text('Circles'));
     await tester.pumpAndSettle();
     expect(find.text('Vibe Radar'), findsOneWidget);
