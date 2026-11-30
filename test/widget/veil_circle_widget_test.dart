@@ -188,7 +188,11 @@ void main() {
       'Rooftop terrace under fairy lights!',
     );
 
-    await tester.drag(createScroll, const Offset(0, -520));
+    await tester.drag(createScroll, const Offset(0, -600));
+    await tester.pumpAndSettle();
+    await tester.drag(createScroll, const Offset(0, -600));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('publish_drop_btn')));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('publish_drop_btn')));
