@@ -216,5 +216,38 @@ void main() {
       expect(updatedCircle.messages.last.isMasked, isTrue);
       expect(updatedCircle.messages.last.shouldObscure, isTrue);
     });
+
+    test('timed View-Once drop burns after timer and Ghost Mode toggles',
+        () async {
+      final timed = await repository.createMysteryDrop(
+        teaserPrompt: '5s secret snap',
+        revealedCaption: 'Caught on camera!',
+        clueHint: '',
+        clueOptions: const <String>[],
+        correctOptionIndex: 0,
+        veilStyle: VeilStyle.frostedBlur,
+        unlockRule: UnlockRule.instantCircle,
+        themePreset: DropThemePreset.midnightNeon,
+        isAnonymous: false,
+        circleId: 'c_midnight',
+        sceneTag: '5s Snap',
+        filterPreset: SnapFilterPreset.cyberNeon,
+        stickerBadge: '💣',
+        overlayCaption: 'Blink & Miss!',
+        selfDestructSeconds: 5,
+      );
+
+      expect(timed.isTimedSnap, isTrue);
+      expect(timed.isBurned, isFalse);
+
+      await repository.burnTimedDrop(timed.id);
+      final burned = repository.drops.firstWhere((d) => d.id == timed.id);
+      expect(burned.isBurned, isTrue);
+      expect(burned.isUnlocked, isTrue);
+
+      final beforeGhost = repository.currentUser.isGhostMode;
+      await repository.toggleGhostMode();
+      expect(repository.currentUser.isGhostMode, equals(!beforeGhost));
+    });
   });
 }

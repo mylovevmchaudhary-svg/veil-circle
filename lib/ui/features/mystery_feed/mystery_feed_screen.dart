@@ -13,10 +13,12 @@ class MysteryFeedScreen extends StatelessWidget {
     super.key,
     required this.viewModel,
     required this.onCreateTap,
+    this.onOpenCamera,
   });
 
   final MysteryFeedViewModel viewModel;
   final VoidCallback onCreateTap;
+  final VoidCallback? onOpenCamera;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +64,22 @@ class MysteryFeedScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      if (onOpenCamera != null) ...<Widget>[
+                        IconButton.filledTonal(
+                          key: const Key('open_snap_camera_btn'),
+                          style: IconButton.styleFrom(
+                            backgroundColor: AppColors.bgElevated,
+                            foregroundColor: AppColors.cyanGlow,
+                            padding: const EdgeInsets.all(6),
+                            minimumSize: const Size(34, 34),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: onOpenCamera,
+                          tooltip: 'Open Snap Camera',
+                          icon: const Icon(Icons.camera_alt_rounded, size: 17),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
                       StreakPill(days: user.streakCount, compact: true),
                       const SizedBox(width: 6),
                       AuraBadge(points: user.auraPoints),

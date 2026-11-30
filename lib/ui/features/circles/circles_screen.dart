@@ -56,6 +56,92 @@ class CirclesScreen extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(18, 10, 18, 8),
                   child: Text(
+                    'Vibe Radar',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.bgSurface,
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: AppColors.cyanGlow.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.radar_rounded,
+                            color: AppColors.cyanGlow,
+                            size: 18,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              viewModel.currentUser.isGhostMode
+                                  ? 'Ghost Mode ON — Location Hidden 👻'
+                                  : 'Live at ${viewModel.currentUser.radarSpot}',
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                          Switch(
+                            value: viewModel.currentUser.isGhostMode,
+                            onChanged: (_) => viewModel.toggleGhostMode(),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: viewModel.friends.map((friend) {
+                          return Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.bgElevated,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: friend.accentColor.withValues(alpha: 0.5),
+                              ),
+                            ),
+                            child: Text(
+                              '${friend.avatarEmoji} ${friend.displayName} • ${friend.radarSpot}',
+                              style: const TextStyle(
+                                color: AppColors.textSecondary,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(18, 16, 18, 8),
+                  child: Text(
                     'Streak Leaderboard',
                     style: TextStyle(
                       fontSize: 15,

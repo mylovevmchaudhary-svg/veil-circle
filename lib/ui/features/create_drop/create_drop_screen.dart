@@ -12,11 +12,13 @@ class CreateDropScreen extends StatefulWidget {
     required this.viewModel,
     required this.onPublishedDrop,
     required this.onPublishedReel,
+    this.onOpenCamera,
   });
 
   final CreateDropViewModel viewModel;
   final VoidCallback onPublishedDrop;
   final VoidCallback onPublishedReel;
+  final VoidCallback? onOpenCamera;
 
   @override
   State<CreateDropScreen> createState() => _CreateDropScreenState();
@@ -135,18 +137,42 @@ class _CreateDropScreenState extends State<CreateDropScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text(
-                  'Drop Studio',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Wrap a snap behind a Mystery Veil or post a Vertical Reel.',
-                  style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                Row(
+                  children: <Widget>[
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            'Drop Studio',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Wrap a snap behind a Mystery Veil or post a Vertical Reel.',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (widget.onOpenCamera != null) ...<Widget>[
+                      const SizedBox(width: 8),
+                      FilledButton.tonalIcon(
+                        onPressed: widget.onOpenCamera,
+                        icon: const Icon(Icons.camera_alt_rounded, size: 17),
+                        label: const Text('Snap Cam'),
+                      ),
+                    ],
+                  ],
                 ),
                 const SizedBox(height: 14),
                 Row(

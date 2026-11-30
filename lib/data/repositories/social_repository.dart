@@ -342,6 +342,28 @@ class SocialRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> burnTimedDrop(String dropId) async {
+    final index = _snapshot.drops.indexWhere((d) => d.id == dropId);
+    if (index < 0) return;
+    final drop = _snapshot.drops[index];
+    if (drop.isBurned) return;
+
+    final updatedDrops = List<MysteryDrop>.from(_snapshot.drops);
+    updatedDrops[index] = drop.copyWith(isBurned: true, isUnlocked: true);
+    _snapshot = _snapshot.copyWith(drops: updatedDrops);
+    await _storageService.saveSnapshot(_snapshot);
+    notifyListeners();
+  }
+
+  Future<void> toggleGhostMode() async {
+    final nextGhost = !_snapshot.currentUser.isGhostMode;
+    _snapshot = _snapshot.copyWith(
+      currentUser: _snapshot.currentUser.copyWith(isGhostMode: nextGhost),
+    );
+    await _storageService.saveSnapshot(_snapshot);
+    notifyListeners();
+  }
+
   Future<MysteryDrop> createMysteryDrop({
     required String teaserPrompt,
     required String revealedCaption,
@@ -355,6 +377,10 @@ class SocialRepository extends ChangeNotifier {
     required String circleId,
     required String sceneTag,
     String? localImagePath,
+    SnapFilterPreset filterPreset = SnapFilterPreset.normal,
+    String? stickerBadge,
+    String? overlayCaption,
+    int? selfDestructSeconds,
   }) async {
     final now = DateTime.now();
     final circle = _snapshot.circles.firstWhere(
@@ -388,6 +414,12 @@ class SocialRepository extends ChangeNotifier {
       expiresAt: now.add(const Duration(hours: 24)),
       sceneTag: sceneTag.trim().isEmpty ? 'Just Dropped' : sceneTag.trim(),
       localImagePath: localImagePath,
+      filterPreset: filterPreset,
+      stickerBadge: stickerBadge,
+      overlayCaption: overlayCaption?.trim().isEmpty == true
+          ? null
+          : overlayCaption?.trim(),
+      selfDestructSeconds: selfDestructSeconds,
     );
 
     final updatedDrops = <MysteryDrop>[newDrop, ..._snapshot.drops];

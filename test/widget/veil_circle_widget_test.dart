@@ -1,7 +1,9 @@
+import 'package:camera/camera.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:veil_circle/data/repositories/social_repository.dart';
 import 'package:veil_circle/data/services/media_picker_service.dart';
+import 'package:veil_circle/data/services/snap_camera_service.dart';
 import 'package:veil_circle/data/services/social_backend_service.dart';
 import 'package:veil_circle/domain/models/app_snapshot.dart';
 import 'package:veil_circle/domain/models/circle_thread.dart';
@@ -102,6 +104,12 @@ class _FakeMediaPicker implements MediaPickerService {
   Future<String?> pickImageFromGallery() async => null;
 }
 
+class _FakeSnapCameraService implements SnapCameraService {
+  @override
+  Future<List<CameraDescription>> getAvailableCameras() async =>
+      <CameraDescription>[];
+}
+
 void main() {
   testWidgets(
       'VeilCircle onboarding -> demo feed -> unveil clue -> reels & create flow',
@@ -123,6 +131,7 @@ void main() {
       VeilCircleApp(
         repository: repository,
         mediaPicker: _FakeMediaPicker(),
+        cameraService: _FakeSnapCameraService(),
       ),
     );
     await tester.pumpAndSettle();
@@ -187,9 +196,34 @@ void main() {
 
     expect(find.text('Secret late night spot!'), findsOneWidget);
 
-    // 7. Visit Circles and Profile tabs
+    // 7. Open Live Snap Camera Studio, apply Noir B&W filter, and send timed snap
+    await tester.tap(find.byKey(const Key('open_snap_camera_btn')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('STUDIO LENS • Cyber Neon'), findsOneWidget);
+    await tester.tap(find.text('Noir B&W'));
+    await tester.pumpAndSettle();
+    expect(find.text('STUDIO LENS • Noir B&W'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('snap_shutter_btn')));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const Key('snap_overlay_input')),
+      'Midnight Vibe!',
+    );
+    await tester.tap(find.byKey(const Key('send_snap_btn')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('5s View-Once Bomb Snap (Noir B&W filter)'),
+      findsOneWidget,
+    );
+
+    // 8. Visit Circles (Vibe Radar + Ghost Mode) and Profile tabs
     await tester.tap(find.text('Circles'));
     await tester.pumpAndSettle();
+    expect(find.text('Vibe Radar'), findsOneWidget);
     expect(find.text('Streak Leaderboard'), findsOneWidget);
     expect(find.text('Chai & Midnight'), findsOneWidget);
 

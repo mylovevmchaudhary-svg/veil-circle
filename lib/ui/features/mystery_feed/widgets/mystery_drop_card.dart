@@ -69,22 +69,58 @@ class _MysteryDropCardState extends State<MysteryDropCard> {
             ),
           ),
           const SizedBox(height: 12),
-          GestureDetector(
-            onTap: widget.onOpenStory,
-            child: DropVisualCanvas(
-              preset: drop.themePreset,
-              sceneTag: drop.sceneTag,
-              isVeiled: !drop.isUnlocked,
-              veilStyle: drop.veilStyle,
-              localImagePath: drop.localImagePath,
-              height: 220,
-              overlayChild: _buildCanvasOverlay(drop),
+          if (drop.isBurned)
+            Container(
+              height: 150,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: AppColors.bgElevated,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppColors.neonCoral.withValues(alpha: 0.4),
+                ),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  const Text('💥', style: TextStyle(fontSize: 32)),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Snap Vanished (${drop.selfDestructSeconds ?? 5}s View-Once)',
+                    style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13.5,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Self-destructed after viewing',
+                    style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                  ),
+                ],
+              ),
+            )
+          else
+            GestureDetector(
+              onTap: widget.onOpenStory,
+              child: DropVisualCanvas(
+                preset: drop.themePreset,
+                sceneTag: drop.sceneTag,
+                isVeiled: !drop.isUnlocked,
+                veilStyle: drop.veilStyle,
+                localImagePath: drop.localImagePath,
+                filterPreset: drop.filterPreset,
+                stickerBadge: drop.stickerBadge,
+                overlayCaption: drop.overlayCaption,
+                height: 220,
+                overlayChild: _buildCanvasOverlay(drop),
+              ),
             ),
-          ),
           const SizedBox(height: 14),
           if (!drop.isUnlocked)
             _buildUnlockControls(drop)
-          else
+          else if (!drop.isBurned)
             _buildRevealedBox(drop),
           const SizedBox(height: 12),
           _buildReactionBar(drop),
@@ -179,27 +215,51 @@ class _MysteryDropCardState extends State<MysteryDropCard> {
         padding: const EdgeInsets.all(12),
         child: Align(
           alignment: Alignment.topLeft,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: AppColors.emeraldUnlock.withValues(alpha: 0.9),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Icon(Icons.lock_open_rounded, size: 13, color: Colors.black),
-                SizedBox(width: 4),
-                Text(
-                  'UNVEILED',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w900,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: <Widget>[
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: AppColors.emeraldUnlock.withValues(alpha: 0.9),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(Icons.lock_open_rounded, size: 13, color: Colors.black),
+                    SizedBox(width: 4),
+                    Text(
+                      'UNVEILED',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (drop.isTimedSnap)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppColors.neonCoral.withValues(alpha: 0.92),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    '💣 ${drop.selfDestructSeconds}s Timer • Tap to View',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                 ),
-              ],
-            ),
+            ],
           ),
         ),
       );

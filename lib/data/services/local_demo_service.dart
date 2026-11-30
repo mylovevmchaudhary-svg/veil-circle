@@ -112,6 +112,7 @@ class DemoSeedFactory {
         secretsShared: 16,
         hasUnrevealedDrop: true,
         moodBadge: 'Vinyl & Rain',
+        radarSpot: 'Marine Drive',
       ),
       UserProfile(
         id: 'u_kabir',
@@ -126,6 +127,7 @@ class DemoSeedFactory {
         secretsShared: 12,
         hasUnrevealedDrop: true,
         moodBadge: 'Rooftop Jam',
+        radarSpot: 'Ghat Highway',
       ),
       UserProfile(
         id: 'u_meera',
@@ -140,6 +142,7 @@ class DemoSeedFactory {
         secretsShared: 21,
         hasUnrevealedDrop: true,
         moodBadge: 'Secret Sketch',
+        radarSpot: 'Art Studio',
       ),
       UserProfile(
         id: 'u_rohan',
@@ -154,6 +157,7 @@ class DemoSeedFactory {
         secretsShared: 8,
         hasUnrevealedDrop: false,
         moodBadge: 'Studio Mode',
+        radarSpot: 'Balcony Lab',
       ),
     ];
 
@@ -278,6 +282,38 @@ class DemoSeedFactory {
         createdAt: now.subtract(const Duration(hours: 6)),
         expiresAt: now.add(const Duration(hours: 18)),
         sceneTag: 'Balcony Studio • 128 BPM',
+      ),
+      MysteryDrop(
+        id: 'drop_5',
+        authorId: 'u_kabir',
+        authorName: 'Kabir',
+        authorHandle: '@kabir_99',
+        authorEmoji: '⚡',
+        circleId: 'c_midnight',
+        circleName: 'Chai & Midnight',
+        isAnonymous: false,
+        teaserPrompt:
+            '5-second View-Once Bomb Snap! Tap to unveil before it self-destructs 💣',
+        revealedCaption:
+            'Secret backstage pass for tomorrow night’s rooftop gig — see you at 9 PM!',
+        clueHint: 'Tap to unveil — vanishes 5s after viewing!',
+        clueOptions: const <String>[],
+        correctOptionIndex: 0,
+        veilStyle: VeilStyle.pixelVeil,
+        unlockRule: UnlockRule.instantCircle,
+        themePreset: DropThemePreset.midnightNeon,
+        requiredReactions: 1,
+        currentReactions: 3,
+        isUnlocked: false,
+        authorStreak: 14,
+        reactionCounts: const <String, int>{'💣': 5, '🔥': 4},
+        createdAt: now.subtract(const Duration(minutes: 12)),
+        expiresAt: now.add(const Duration(hours: 23, minutes: 48)),
+        sceneTag: 'VIP Pass • 5s Snap',
+        filterPreset: SnapFilterPreset.cyberNeon,
+        stickerBadge: '💣',
+        overlayCaption: '5s View-Once!',
+        selfDestructSeconds: 5,
       ),
     ];
 

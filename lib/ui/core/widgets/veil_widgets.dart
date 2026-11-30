@@ -237,6 +237,9 @@ class DropVisualCanvas extends StatelessWidget {
     this.height = 240,
     this.borderRadius = 20,
     this.overlayChild,
+    this.filterPreset = SnapFilterPreset.normal,
+    this.stickerBadge,
+    this.overlayCaption,
   });
 
   final DropThemePreset preset;
@@ -247,10 +250,17 @@ class DropVisualCanvas extends StatelessWidget {
   final double height;
   final double borderRadius;
   final Widget? overlayChild;
+  final SnapFilterPreset filterPreset;
+  final String? stickerBadge;
+  final String? overlayCaption;
 
   @override
   Widget build(BuildContext context) {
     final colors = preset.gradientColors;
+    final rawLayer = _buildBackgroundLayer(colors);
+    final filteredLayer = filterPreset.colorFilter == null
+        ? rawLayer
+        : ColorFiltered(colorFilter: filterPreset.colorFilter!, child: rawLayer);
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
@@ -260,7 +270,7 @@ class DropVisualCanvas extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: <Widget>[
-            _buildBackgroundLayer(colors),
+            filteredLayer,
             if (isVeiled) _buildVeilFilterOverlay(),
             Container(
               decoration: BoxDecoration(
@@ -274,6 +284,47 @@ class DropVisualCanvas extends StatelessWidget {
                 ),
               ),
             ),
+            if (!isVeiled && stickerBadge != null && stickerBadge!.isNotEmpty)
+              Positioned(
+                top: 12,
+                right: 12,
+                child: Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.black.withValues(alpha: 0.45),
+                  ),
+                  child: Text(
+                    stickerBadge!,
+                    style: const TextStyle(fontSize: 20),
+                  ),
+                ),
+              ),
+            if (!isVeiled &&
+                overlayCaption != null &&
+                overlayCaption!.isNotEmpty)
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 18),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.65),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    overlayCaption!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ),
             if (overlayChild != null) overlayChild!,
           ],
         ),

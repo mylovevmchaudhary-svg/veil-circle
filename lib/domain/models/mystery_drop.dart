@@ -28,6 +28,51 @@ enum UnlockRule {
       };
 }
 
+/// Snapchat-style real-time camera & snap color grading presets.
+enum SnapFilterPreset {
+  normal,
+  cyberNeon,
+  sunsetFilm,
+  noirBw,
+  retroGlow;
+
+  String get label => switch (this) {
+        SnapFilterPreset.normal => 'Normal',
+        SnapFilterPreset.cyberNeon => 'Cyber Neon',
+        SnapFilterPreset.sunsetFilm => 'Sunset Film',
+        SnapFilterPreset.noirBw => 'Noir B&W',
+        SnapFilterPreset.retroGlow => 'Retro Glow',
+      };
+
+  ColorFilter? get colorFilter => switch (this) {
+        SnapFilterPreset.normal => null,
+        SnapFilterPreset.cyberNeon => const ColorFilter.matrix(<double>[
+            1.15, 0, 0.25, 0, 0,
+            0, 1.05, 0.2, 0, 0,
+            0.25, 0.1, 1.35, 0, 10,
+            0, 0, 0, 1, 0,
+          ]),
+        SnapFilterPreset.sunsetFilm => const ColorFilter.matrix(<double>[
+            1.28, 0.12, 0, 0, 12,
+            0.05, 1.05, 0, 0, 4,
+            0, 0, 0.85, 0, 0,
+            0, 0, 0, 1, 0,
+          ]),
+        SnapFilterPreset.noirBw => const ColorFilter.matrix(<double>[
+            0.33, 0.59, 0.08, 0, 0,
+            0.33, 0.59, 0.08, 0, 0,
+            0.33, 0.59, 0.08, 0, 0,
+            0, 0, 0, 1, 0,
+          ]),
+        SnapFilterPreset.retroGlow => const ColorFilter.matrix(<double>[
+            1.12, 0.18, 0.05, 0, 8,
+            0.08, 1.1, 0.08, 0, 6,
+            0.02, 0.12, 0.92, 0, 12,
+            0, 0, 0, 1, 0,
+          ]),
+      };
+}
+
 /// Built-in artistic gradients used for snap cards and reel backdrops.
 enum DropThemePreset {
   midnightNeon,
@@ -113,6 +158,11 @@ class MysteryDrop {
     this.mediaUrl,
     this.userReaction,
     this.wrongGuesses = 0,
+    this.filterPreset = SnapFilterPreset.normal,
+    this.stickerBadge,
+    this.overlayCaption,
+    this.selfDestructSeconds,
+    this.isBurned = false,
   });
 
   final String id;
@@ -143,6 +193,13 @@ class MysteryDrop {
   final String? mediaUrl;
   final String? userReaction;
   final int wrongGuesses;
+  final SnapFilterPreset filterPreset;
+  final String? stickerBadge;
+  final String? overlayCaption;
+  final int? selfDestructSeconds;
+  final bool isBurned;
+
+  bool get isTimedSnap => selfDestructSeconds != null && selfDestructSeconds! > 0;
 
   String get visibleAuthorName =>
       (isAnonymous && !isUnlocked) ? 'Secret Circle Member' : authorName;
@@ -197,6 +254,11 @@ class MysteryDrop {
     String? mediaUrl,
     String? userReaction,
     int? wrongGuesses,
+    SnapFilterPreset? filterPreset,
+    String? stickerBadge,
+    String? overlayCaption,
+    int? selfDestructSeconds,
+    bool? isBurned,
   }) {
     return MysteryDrop(
       id: id ?? this.id,
@@ -227,6 +289,11 @@ class MysteryDrop {
       mediaUrl: mediaUrl ?? this.mediaUrl,
       userReaction: userReaction ?? this.userReaction,
       wrongGuesses: wrongGuesses ?? this.wrongGuesses,
+      filterPreset: filterPreset ?? this.filterPreset,
+      stickerBadge: stickerBadge ?? this.stickerBadge,
+      overlayCaption: overlayCaption ?? this.overlayCaption,
+      selfDestructSeconds: selfDestructSeconds ?? this.selfDestructSeconds,
+      isBurned: isBurned ?? this.isBurned,
     );
   }
 
@@ -260,6 +327,11 @@ class MysteryDrop {
       'mediaUrl': mediaUrl,
       'userReaction': userReaction,
       'wrongGuesses': wrongGuesses,
+      'filterPreset': filterPreset.name,
+      'stickerBadge': stickerBadge,
+      'overlayCaption': overlayCaption,
+      'selfDestructSeconds': selfDestructSeconds,
+      'isBurned': isBurned,
     };
   }
 
@@ -310,6 +382,14 @@ class MysteryDrop {
       mediaUrl: json['mediaUrl'] as String?,
       userReaction: json['userReaction'] as String?,
       wrongGuesses: (json['wrongGuesses'] as int?) ?? 0,
+      filterPreset: SnapFilterPreset.values.firstWhere(
+        (e) => e.name == json['filterPreset'],
+        orElse: () => SnapFilterPreset.normal,
+      ),
+      stickerBadge: json['stickerBadge'] as String?,
+      overlayCaption: json['overlayCaption'] as String?,
+      selfDestructSeconds: json['selfDestructSeconds'] as int?,
+      isBurned: (json['isBurned'] as bool?) ?? false,
     );
   }
 }

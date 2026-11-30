@@ -15,6 +15,9 @@ class CirclesViewModel extends ChangeNotifier {
 
   List<CircleThread> get circles => _repository.circles;
   UserProfile get currentUser => _repository.currentUser;
+  List<UserProfile> get friends => _repository.friends;
+
+  Future<void> toggleGhostMode() => _repository.toggleGhostMode();
 
   /// Combined streak leaderboard sorted from highest daily streak to lowest.
   List<UserProfile> get streakLeaderboard {

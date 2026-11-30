@@ -78,6 +78,10 @@ class MysteryFeedViewModel extends ChangeNotifier {
     return _repository.unlockInstantDrop(dropId);
   }
 
+  Future<void> burnTimedDrop(String dropId) {
+    return _repository.burnTimedDrop(dropId);
+  }
+
   List<MysteryDrop> dropsForAuthor(String authorId) {
     return _repository.drops.where((d) => d.authorId == authorId).toList();
   }

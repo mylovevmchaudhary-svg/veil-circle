@@ -16,6 +16,8 @@ class UserProfile {
     this.isCloseFriend = true,
     this.hasUnrevealedDrop = false,
     this.moodBadge = 'Mystery Mode',
+    this.isGhostMode = false,
+    this.radarSpot = 'City Rooftop',
   });
 
   final String id;
@@ -31,6 +33,8 @@ class UserProfile {
   final bool isCloseFriend;
   final bool hasUnrevealedDrop;
   final String moodBadge;
+  final bool isGhostMode;
+  final String radarSpot;
 
   Color get accentColor => Color(accentHex);
 
@@ -48,6 +52,8 @@ class UserProfile {
     bool? isCloseFriend,
     bool? hasUnrevealedDrop,
     String? moodBadge,
+    bool? isGhostMode,
+    String? radarSpot,
   }) {
     return UserProfile(
       id: id ?? this.id,
@@ -63,6 +69,8 @@ class UserProfile {
       isCloseFriend: isCloseFriend ?? this.isCloseFriend,
       hasUnrevealedDrop: hasUnrevealedDrop ?? this.hasUnrevealedDrop,
       moodBadge: moodBadge ?? this.moodBadge,
+      isGhostMode: isGhostMode ?? this.isGhostMode,
+      radarSpot: radarSpot ?? this.radarSpot,
     );
   }
 
@@ -81,6 +89,8 @@ class UserProfile {
       'isCloseFriend': isCloseFriend,
       'hasUnrevealedDrop': hasUnrevealedDrop,
       'moodBadge': moodBadge,
+      'isGhostMode': isGhostMode,
+      'radarSpot': radarSpot,
     };
   }
 
@@ -99,6 +109,8 @@ class UserProfile {
       isCloseFriend: (json['isCloseFriend'] as bool?) ?? true,
       hasUnrevealedDrop: (json['hasUnrevealedDrop'] as bool?) ?? false,
       moodBadge: (json['moodBadge'] as String?) ?? 'Mystery Mode',
+      isGhostMode: (json['isGhostMode'] as bool?) ?? false,
+      radarSpot: (json['radarSpot'] as String?) ?? 'City Rooftop',
     );
   }
 }

@@ -91,10 +91,11 @@ jobs:
             - **Android Release APK:** `VeilCircle_App.apk`
 
             ### Included Features
-            - **Instant Demo Mode + Supabase Cloud Auth**: Launch immediately with pre-seeded social data or connect Supabase using `supabase_schema.sql`.
+            - **Live Snap Camera & Filter Studio**: Front/back lens capture, live color filters (`Cyber Neon`, `Sunset Film`, `Noir B&W`, `Retro Glow`), emoji stickers, and neon caption overlays.
+            - **View-Once Self-Destruct Snaps**: `5s` & `10s` timed snaps with live countdown ring that vanish after viewing.
             - **Mystery Reveal Feed & Story Viewer**: Blurred snaps and anonymous confessions unlocked via Clue Guessing, Mutual Reactions, or Tap-to-Unveil.
             - **Vertical Reels Feed**: Full-screen vertical Reels with Mystery Spoiler Veil, double-tap likes, comments sheet, and save/follow.
-            - **Drop Studio**: Create blurred snaps, anonymous confessions, or vertical reels with gallery/camera support and mood themes.
-            - **Close Circles & Whisper Rooms**: Daily Streak Leaderboard and masked chat whispers that reveal on tap.
+            - **Vibe Radar, Close Circles & Whisper Rooms**: Active friend spots with Ghost Mode privacy, Daily Streak Leaderboard, and masked chat whispers.
+            - **Instant Demo Mode + Supabase Cloud Auth**: Launch offline immediately or connect Supabase via `supabase_schema.sql`.
           files: |
             build/app/outputs/flutter-apk/VeilCircle_App.apk

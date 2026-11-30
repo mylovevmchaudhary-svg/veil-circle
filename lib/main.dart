@@ -6,6 +6,7 @@ import 'core/theme/app_theme.dart';
 import 'data/repositories/social_repository.dart';
 import 'data/services/local_demo_service.dart';
 import 'data/services/media_picker_service.dart';
+import 'data/services/snap_camera_service.dart';
 import 'data/services/supabase_service.dart';
 import 'ui/core/widgets/app_shell.dart';
 import 'ui/core/widgets/veil_widgets.dart';
@@ -20,6 +21,7 @@ import 'ui/features/profile/profile_screen.dart';
 import 'ui/features/profile/profile_view_model.dart';
 import 'ui/features/reels/reels_screen.dart';
 import 'ui/features/reels/reels_view_model.dart';
+import 'ui/features/snap_camera/snap_camera_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,6 +44,7 @@ Future<void> main() async {
     VeilCircleApp(
       repository: repository,
       mediaPicker: DeviceMediaPickerService(),
+      cameraService: const DeviceSnapCameraService(),
     ),
   );
 }
@@ -51,11 +54,13 @@ class VeilCircleApp extends StatefulWidget {
     super.key,
     required this.repository,
     required this.mediaPicker,
+    this.cameraService = const DeviceSnapCameraService(),
     this.initialTabIndex = 0,
   });
 
   final SocialRepository repository;
   final MediaPickerService mediaPicker;
+  final SnapCameraService cameraService;
   final int initialTabIndex;
 
   @override
@@ -92,6 +97,27 @@ class _VeilCircleAppState extends State<VeilCircleApp> {
   void _openCreateStudio({CreateContentMode mode = CreateContentMode.mysteryDrop}) {
     _createVm.setMode(mode);
     _selectTab(2);
+  }
+
+  Future<void> _openSnapCamera(BuildContext innerContext) async {
+    final sent = await Navigator.of(innerContext).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => SnapCameraScreen(
+          repository: widget.repository,
+          cameraService: widget.cameraService,
+        ),
+      ),
+    );
+    if (sent == true && mounted) {
+      _selectTab(0);
+      if (innerContext.mounted) {
+        ScaffoldMessenger.of(innerContext).showSnackBar(
+          const SnackBar(
+            content: Text('Snap sent to Circle! Streak +1 & +40 Aura 🔥'),
+          ),
+        );
+      }
+    }
   }
 
   @override
@@ -140,6 +166,7 @@ class _VeilCircleAppState extends State<VeilCircleApp> {
               MysteryFeedScreen(
                 viewModel: _feedVm,
                 onCreateTap: () => _openCreateStudio(),
+                onOpenCamera: () => _openSnapCamera(context),
               ),
               ReelsScreen(
                 viewModel: _reelsVm,
@@ -151,6 +178,7 @@ class _VeilCircleAppState extends State<VeilCircleApp> {
                 viewModel: _createVm,
                 onPublishedDrop: () => _selectTab(0),
                 onPublishedReel: () => _selectTab(1),
+                onOpenCamera: () => _openSnapCamera(context),
               ),
               CirclesScreen(viewModel: _circlesVm),
               ProfileScreen(viewModel: _profileVm),
