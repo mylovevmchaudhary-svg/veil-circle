@@ -118,15 +118,17 @@ class ProfileScreen extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Text(
-                      'My Identity',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.textPrimary,
+                    const Expanded(
+                      child: Text(
+                        'My Identity',
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     IconButton(
                       onPressed: () => viewModel.signOut(),
                       tooltip: 'Switch Account / Sign Out',
@@ -291,22 +293,30 @@ class ProfileScreen extends StatelessWidget {
                             child: OutlinedButton.icon(
                               onPressed: () => _openSupabaseModal(context),
                               icon: const Icon(Icons.settings_rounded, size: 16),
-                              label: const Text('Supabase Setup'),
+                              label: const Text(
+                                'Supabase Setup',
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 10),
-                          OutlinedButton.icon(
-                            onPressed: () async {
-                              await viewModel.resetDemoData();
-                              if (!context.mounted) return;
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Demo feed refreshed!'),
-                                ),
-                              );
-                            },
-                            icon: const Icon(Icons.refresh_rounded, size: 16),
-                            label: const Text('Reset Demo'),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () async {
+                                await viewModel.resetDemoData();
+                                if (!context.mounted) return;
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Demo feed refreshed!'),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.refresh_rounded, size: 16),
+                              label: const Text(
+                                'Reset Demo',
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -316,27 +326,33 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 18),
                 Row(
                   children: <Widget>[
-                    Expanded(
-                      child: ChoiceChip(
-                        selected: viewModel.selectedTab == 0,
-                        showCheckmark: false,
-                        label: Center(
-                          child: Text('Unveiled Vault (${vaultDrops.length})'),
+                      Expanded(
+                        child: ChoiceChip(
+                          selected: viewModel.selectedTab == 0,
+                          showCheckmark: false,
+                          label: Center(
+                            child: Text(
+                              'Vault (${vaultDrops.length})',
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          onSelected: (_) => viewModel.setSelectedTab(0),
                         ),
-                        onSelected: (_) => viewModel.setSelectedTab(0),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: ChoiceChip(
-                        selected: viewModel.selectedTab == 1,
-                        showCheckmark: false,
-                        label: Center(
-                          child: Text('My Drops (${myDrops.length})'),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ChoiceChip(
+                          selected: viewModel.selectedTab == 1,
+                          showCheckmark: false,
+                          label: Center(
+                            child: Text(
+                              'My Drops (${myDrops.length})',
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          onSelected: (_) => viewModel.setSelectedTab(1),
                         ),
-                        onSelected: (_) => viewModel.setSelectedTab(1),
                       ),
-                    ),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -354,15 +370,18 @@ class ProfileScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
-                            Text(
-                              '${drop.visibleAuthorEmoji} ${drop.visibleAuthorName}',
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w700,
+                            Expanded(
+                              child: Text(
+                                '${drop.visibleAuthorEmoji} ${drop.visibleAuthorName}',
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: AppColors.textPrimary,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
+                            const SizedBox(width: 8),
                             Text(
                               TimeFormatter.timeAgo(drop.createdAt),
                               style: const TextStyle(

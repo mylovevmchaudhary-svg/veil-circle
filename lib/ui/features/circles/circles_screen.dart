@@ -219,11 +219,14 @@ class CirclesScreen extends StatelessWidget {
                                         compact: true,
                                       ),
                                       const SizedBox(width: 8),
-                                      Text(
-                                        '${circle.memberCount} members',
-                                        style: const TextStyle(
-                                          color: AppColors.textMuted,
-                                          fontSize: 11.5,
+                                      Expanded(
+                                        child: Text(
+                                          '${circle.memberCount} members',
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: AppColors.textMuted,
+                                            fontSize: 11.5,
+                                          ),
                                         ),
                                       ),
                                     ],

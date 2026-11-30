@@ -415,7 +415,10 @@ class _CreateDropScreenState extends State<CreateDropScreen> {
             decoration: const InputDecoration(labelText: 'Option 3'),
           ),
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 6,
             children: <Widget>[
               const Text(
                 'Correct Answer:',
@@ -425,16 +428,12 @@ class _CreateDropScreenState extends State<CreateDropScreen> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(width: 10),
               ...List<Widget>.generate(3, (i) {
-                return Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    selected: vm.correctOptionIndex == i,
-                    showCheckmark: false,
-                    label: Text('#${i + 1}'),
-                    onSelected: (_) => vm.setCorrectOptionIndex(i),
-                  ),
+                return ChoiceChip(
+                  selected: vm.correctOptionIndex == i,
+                  showCheckmark: false,
+                  label: Text('#${i + 1}'),
+                  onSelected: (_) => vm.setCorrectOptionIndex(i),
                 );
               }),
             ],

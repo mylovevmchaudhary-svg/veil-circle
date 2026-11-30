@@ -37,30 +37,34 @@ class MysteryFeedScreen extends StatelessWidget {
                     children: <Widget>[
                       const VeilBrandEmblem(size: 36),
                       const SizedBox(width: 10),
-                      const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'VeilCircle',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.textPrimary,
-                              letterSpacing: -0.4,
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              'VeilCircle',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.textPrimary,
+                                letterSpacing: -0.4,
+                              ),
                             ),
-                          ),
-                          Text(
-                            'Mystery Snaps & Close Streaks',
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              color: AppColors.textMuted,
+                            Text(
+                              'Mystery Snaps & Close Streaks',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.textMuted,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                      const Spacer(),
-                      StreakPill(days: user.streakCount),
                       const SizedBox(width: 8),
+                      StreakPill(days: user.streakCount, compact: true),
+                      const SizedBox(width: 6),
                       AuraBadge(points: user.auraPoints),
                     ],
                   ),

@@ -298,41 +298,45 @@ class _ReelsScreenState extends State<ReelsScreen>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        const Text(
-                          'Circle Reels',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                            shadows: <Shadow>[
-                              Shadow(blurRadius: 12, color: Colors.black54),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.neonCoral.withValues(alpha: 0.85),
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: const Text(
-                            'LIVE VIBE',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w900,
+                    Expanded(
+                      child: Row(
+                        children: <Widget>[
+                          const Flexible(
+                            child: Text(
+                              'Circle Reels',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w900,
+                                shadows: <Shadow>[
+                                  Shadow(blurRadius: 12, color: Colors.black54),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.neonCoral.withValues(alpha: 0.85),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: const Text(
+                              'LIVE',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     IconButton.filledTonal(
                       style: IconButton.styleFrom(
@@ -387,34 +391,42 @@ class _ReelPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = reel.themePreset.gradientColors;
 
-    return GestureDetector(
-      onTap: onTapCanvas,
-      onDoubleTap: onDoubleTap,
-      child: Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          _buildVisualBackdrop(colors),
-          if (reel.isCurrentlyVeiled)
-            BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-              child: Container(
-                color: Colors.black.withValues(alpha: 0.42),
-              ),
-            ),
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[
-                  Colors.black.withValues(alpha: 0.42),
-                  Colors.transparent,
-                  Colors.black.withValues(alpha: 0.85),
-                ],
-                stops: const <double>[0.0, 0.42, 1.0],
-              ),
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        Positioned.fill(
+          child: GestureDetector(
+            onTap: onTapCanvas,
+            onDoubleTap: onDoubleTap,
+            child: Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                _buildVisualBackdrop(colors),
+                if (reel.isCurrentlyVeiled)
+                  BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                    child: Container(
+                      color: Colors.black.withValues(alpha: 0.42),
+                    ),
+                  ),
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[
+                        Colors.black.withValues(alpha: 0.42),
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.85),
+                      ],
+                      stops: const <double>[0.0, 0.42, 1.0],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
+        ),
           if (reel.isCurrentlyVeiled)
             Center(
               child: Padding(
@@ -666,8 +678,7 @@ class _ReelPage extends StatelessWidget {
               },
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
 
