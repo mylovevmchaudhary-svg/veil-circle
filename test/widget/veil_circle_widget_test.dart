@@ -205,6 +205,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('STUDIO LENS • Cyber Neon'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(-220, 0));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Noir B&W'));
     await tester.pumpAndSettle();
     expect(find.text('STUDIO LENS • Noir B&W'), findsOneWidget);

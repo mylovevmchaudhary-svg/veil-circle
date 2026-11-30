@@ -485,54 +485,59 @@ class _SnapCameraScreenState extends State<SnapCameraScreen> {
                         ),
                       ],
                     )
-                  : Row(
+                    : Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
-                        PopupMenuButton<String?>(
-                          tooltip: 'Pick Sticker',
-                          color: AppColors.bgSurface,
-                          onSelected: (String? sticker) {
-                            setState(() => _selectedSticker = sticker);
-                          },
-                          itemBuilder: (BuildContext _) {
-                            return <PopupMenuEntry<String?>>[
-                              const PopupMenuItem<String?>(
-                                value: null,
-                                child: Text('No Sticker'),
-                              ),
-                              ..._stickers.map(
-                                (s) => PopupMenuItem<String?>(
-                                  value: s,
-                                  child: Text(
-                                    '$s Sticker',
-                                    style: const TextStyle(fontSize: 18),
+                        Flexible(
+                          child: PopupMenuButton<String?>(
+                            tooltip: 'Pick Sticker',
+                            color: AppColors.bgSurface,
+                            onSelected: (String? sticker) {
+                              setState(() => _selectedSticker = sticker);
+                            },
+                            itemBuilder: (BuildContext _) {
+                              return <PopupMenuEntry<String?>>[
+                                const PopupMenuItem<String?>(
+                                  value: null,
+                                  child: Text('No Sticker'),
+                                ),
+                                ..._stickers.map(
+                                  (s) => PopupMenuItem<String?>(
+                                    value: s,
+                                    child: Text(
+                                      '$s Sticker',
+                                      style: const TextStyle(fontSize: 18),
+                                    ),
                                   ),
                                 ),
+                              ];
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
                               ),
-                            ];
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.bgSurface,
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: AppColors.bgCardStroke),
-                            ),
-                            child: Text(
-                              _selectedSticker == null
-                                  ? '😀 Sticker'
-                                  : '$_selectedSticker Sticker',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 12.5,
+                              decoration: BoxDecoration(
+                                color: AppColors.bgSurface,
+                                borderRadius: BorderRadius.circular(999),
+                                border:
+                                    Border.all(color: AppColors.bgCardStroke),
+                              ),
+                              child: Text(
+                                _selectedSticker == null
+                                    ? '😀 Sticker'
+                                    : '$_selectedSticker Sticker',
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12.5,
+                                ),
                               ),
                             ),
                           ),
                         ),
+                        const SizedBox(width: 8),
                         GestureDetector(
                           key: const Key('snap_shutter_btn'),
                           onTap: _captureSnap,
@@ -568,31 +573,36 @@ class _SnapCameraScreenState extends State<SnapCameraScreen> {
                             ),
                           ),
                         ),
-                        GestureDetector(
-                          key: const Key('snap_timer_btn'),
-                          onTap: _cycleTimer,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: _selfDestructSeconds != null
-                                  ? AppColors.neonCoral.withValues(alpha: 0.25)
-                                  : AppColors.bgSurface,
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: GestureDetector(
+                            key: const Key('snap_timer_btn'),
+                            onTap: _cycleTimer,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
                                 color: _selfDestructSeconds != null
                                     ? AppColors.neonCoral
-                                    : AppColors.bgCardStroke,
+                                        .withValues(alpha: 0.25)
+                                    : AppColors.bgSurface,
+                                borderRadius: BorderRadius.circular(999),
+                                border: Border.all(
+                                  color: _selfDestructSeconds != null
+                                      ? AppColors.neonCoral
+                                      : AppColors.bgCardStroke,
+                                ),
                               ),
-                            ),
-                            child: Text(
-                              '⏱️ $timerText',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 12.5,
+                              child: Text(
+                                '⏱️ $timerText',
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12.5,
+                                ),
                               ),
                             ),
                           ),
