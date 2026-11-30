@@ -5,8 +5,8 @@ import '../../domain/models/circle_thread.dart';
 import '../../domain/models/mystery_drop.dart';
 import '../../domain/models/reel_item.dart';
 import '../../domain/models/user_profile.dart';
-import 'local_demo_service.dart';
-import 'social_backend_service.dart';
+import '../services/local_demo_service.dart';
+import '../services/social_backend_service.dart';
 
 /// Result returned when attempting to guess a Mystery Drop's clue.
 class GuessAttemptResult {

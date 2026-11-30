@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:veil_circle/data/repositories/social_repository.dart';
 import 'package:veil_circle/data/services/media_picker_service.dart';

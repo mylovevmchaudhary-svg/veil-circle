@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/time_formatter.dart';
-import '../../../domain/models/mystery_drop.dart';
-import '../../core/widgets/veil_widgets.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/time_formatter.dart';
+import '../../../../domain/models/mystery_drop.dart';
+import '../../../core/widgets/veil_widgets.dart';
 
 /// Card representing a single blurred snap or secret confession in the feed.
 class MysteryDropCard extends StatefulWidget {
