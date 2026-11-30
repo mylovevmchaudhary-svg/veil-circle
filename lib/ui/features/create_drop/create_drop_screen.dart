@@ -133,7 +133,7 @@ class _CreateDropScreenState extends State<CreateDropScreen> {
 
         return SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 32),
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 84),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

@@ -189,7 +189,7 @@ void main() {
     );
 
     await tester.drag(createScroll, const Offset(0, -600));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 5));
     await tester.drag(createScroll, const Offset(0, -600));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('publish_drop_btn')));
