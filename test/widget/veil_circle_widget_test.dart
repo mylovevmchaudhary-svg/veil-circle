@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:veil_circle/data/repositories/social_repository.dart';
 import 'package:veil_circle/data/services/media_picker_service.dart';
@@ -8,6 +8,7 @@ import 'package:veil_circle/domain/models/circle_thread.dart';
 import 'package:veil_circle/domain/models/mystery_drop.dart';
 import 'package:veil_circle/domain/models/reel_item.dart';
 import 'package:veil_circle/main.dart';
+import 'package:veil_circle/ui/features/create_drop/create_drop_screen.dart';
 
 class _FakeStorage implements SocialStorageService {
   AppSnapshot? _snapshot;
@@ -105,6 +106,13 @@ void main() {
   testWidgets(
       'VeilCircle onboarding -> demo feed -> unveil clue -> reels & create flow',
       (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(430, 932);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
     final repository = SocialRepository(
       storageService: _FakeStorage(),
       cloudService: _FakeCloud(),
@@ -128,7 +136,6 @@ void main() {
     await tester.pumpAndSettle();
 
     // 3. Mystery Feed renders with Zoya's veiled drop and clue choice
-    await tester.ensureVisible(find.text('Marine Drive Chai Tapri'));
     expect(find.text('Marine Drive Chai Tapri'), findsOneWidget);
 
     // 4. Guess the right clue on drop_1 to unlock it
@@ -156,18 +163,25 @@ void main() {
     await tester.tap(find.byKey(const Key('nav_create_drop')));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.byKey(const Key('teaser_input')));
+    final createScroll = find.descendant(
+      of: find.byType(CreateDropScreen),
+      matching: find.byType(SingleChildScrollView),
+    );
+    await tester.drag(createScroll, const Offset(0, -180));
+    await tester.pumpAndSettle();
+
     await tester.enterText(
       find.byKey(const Key('teaser_input')),
       'Secret late night spot!',
     );
-    await tester.ensureVisible(find.byKey(const Key('revealed_input')));
     await tester.enterText(
       find.byKey(const Key('revealed_input')),
       'Rooftop terrace under fairy lights!',
     );
 
-    await tester.ensureVisible(find.byKey(const Key('publish_drop_btn')));
+    await tester.drag(createScroll, const Offset(0, -520));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.byKey(const Key('publish_drop_btn')));
     await tester.pumpAndSettle();
 
